@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050505"><link rel="icon" type="image/svg+xml" href="okk-mark.svg"><meta name="description" content="OKK developer documentation — getting started, API reference, authentication and deployment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;550;600;650;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>OKK Docs — Developer Documentation</title>
+<style>
+:root{color-scheme:dark;--bg:#08090b;--surface:#0d0f13;--surface2:#11141a;--line:#252a33;--text:#e8eaf0;--muted:#929aa8;--soft:#bbc1cc;--accent:#b8d2ff;--accent2:#7daeff;--green:#8ed9ad;--yellow:#e6c98c;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;--sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.75 var(--sans)}a{color:var(--accent);text-decoration:none}a:hover{color:#fff}button,input{font:inherit}button{cursor:pointer;border-radius:0}
+.top{height:62px;position:sticky;top:0;z-index:20;background:#08090bf2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.top-inner{height:100%;max-width:1440px;padding:0 28px;margin:auto;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);font:700 15px var(--mono);white-space:nowrap}.brand-mark{width:25px;height:25px;display:grid;place-items:center;border:1px solid #58677e;color:var(--accent);font-size:12px}.brand small{font:10px var(--mono);color:var(--muted);letter-spacing:1.3px}
+.toplinks{display:flex;gap:22px;margin-left:auto}.toplinks a{font:11px var(--mono);color:var(--soft)}.search-trigger{width:245px;height:34px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left;font:11px var(--mono)}.key{margin-left:auto;border:1px solid var(--line);padding:1px 5px;color:var(--muted)}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr) 208px;min-height:calc(100vh - 62px)}
+.sidebar{border-right:1px solid var(--line);padding:28px 18px 50px 24px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}
+.nav-group{margin:0 0 25px}.nav-heading{font:10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#737d8d;margin:0 0 9px 10px}
+.nav-link{display:flex;align-items:center;min-height:32px;padding:5px 10px;border-left:1px solid transparent;color:#aeb5c1;font-size:12px}.nav-link:hover{color:white;background:#ffffff07}.nav-link.active{border-left:2px solid var(--accent2);background:#a9caff0c;color:#e9f1ff}
+.main{min-width:0;padding:48px clamp(24px,5vw,76px) 90px;max-width:900px;width:100%;margin:0 auto}
+.crumb{font:10px var(--mono);color:#7e8795;letter-spacing:.5px;margin-bottom:22px}.crumb span{color:#c4d8fa}
+h1{font:600 clamp(32px,4vw,44px)/1.2 var(--sans);letter-spacing:-.04em;margin:0 0 15px}h2{font:600 23px/1.3 var(--sans);letter-spacing:-.025em;margin:46px 0 14px;scroll-margin-top:90px}h3{font:600 16px/1.4 var(--sans);letter-spacing:-.015em;margin:27px 0 10px;scroll-margin-top:90px}
+.lead{font-size:16px;color:#aeb6c3;max-width:700px;margin:0 0 28px}.meta{display:flex;align-items:center;gap:12px;color:#798391;font:10px var(--mono);margin:0 0 32px}.pill{border:1px solid #344355;color:#a9c9f5;padding:2px 7px;font:9px var(--mono);letter-spacing:.5px}
+p{color:#b9c0cb;margin:12px 0}ul,ol{padding-left:23px;color:#b9c0cb}li{padding:3px 0}strong{color:#e6eaf1;font-weight:600}
+.callout{margin:20px 0;padding:14px 16px;background:#10151d;border:1px solid #283748;border-left:2px solid var(--accent2);color:#c2cad5}.callout.warn{border-left-color:var(--yellow);border-color:#403827;background:#17140f}.callout.good{border-left-color:var(--green)}
+pre{position:relative;margin:14px 0 22px;padding:18px 16px;overflow:auto;background:#0d1015;border:1px solid #262d38;color:#d4deed;font:12px/1.8 var(--mono);white-space:pre}code{font: .92em var(--mono);color:#c4d8ff;background:#151a22;padding:2px 5px}
+.code-head{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:8px 12px;background:#141820;border:1px solid #262d38;border-bottom:0;color:#8e9aab;font:10px var(--mono)}.code-head+pre{margin-top:0}.copy{background:transparent;border:1px solid #384352;color:#bfc9d8;padding:4px 8px;font:10px var(--mono)}.copy:hover{border-color:#9bbdf1;color:white}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.card{border:1px solid var(--line);padding:16px;background:var(--surface);display:block;color:var(--text)}.card:hover{border-color:#53647c;background:#11151c}.card b{display:block;font:12px var(--mono);margin-bottom:6px}.card span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12px}th{text-align:left;font:10px var(--mono);color:#8793a4;text-transform:uppercase;letter-spacing:.7px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}td{color:#bbc2cd}td code{white-space:nowrap}
+.page-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:56px 0 0}.page-nav a{border:1px solid var(--line);padding:13px 15px;color:var(--text)}.page-nav a:last-child{text-align:right}.page-nav small{display:block;color:var(--muted);font:9px var(--mono);margin-bottom:5px}.page-nav b{font:12px var(--mono)}
+.rightbar{border-left:1px solid var(--line);padding:42px 17px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}.right-title{font:10px var(--mono);letter-spacing:1px;color:#7d8796;margin-bottom:12px}.toc a{display:block;padding:5px 0 5px 10px;border-left:1px solid var(--line);font-size:11px;color:#8993a1}.toc a:hover{color:white;border-color:var(--accent2)}
+.footer{border-top:1px solid var(--line);padding:22px 0;margin-top:55px;color:#758091;font:10px var(--mono);display:flex;justify-content:space-between;gap:15px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:30}.search-modal{position:fixed;z-index:31;top:14vh;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 28px));background:#0e1117;border:1px solid #394352;box-shadow:0 20px 90px #000b;display:none}.search-modal.open,.overlay.open{display:block}.search-input{width:100%;height:54px;padding:0 16px;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:white;font-size:14px}.results{max-height:55vh;overflow:auto;padding:8px}.result{display:block;padding:11px 12px;color:#dce4f1}.result:hover{background:#ffffff0a}.result small{display:block;color:#8490a1;font:10px var(--mono)}.mobile-menu{display:none;background:transparent;border:1px solid var(--line);color:#dbe4f3;width:34px;height:34px}
+@media(max-width:1050px){.shell{grid-template-columns:220px minmax(0,1fr)}.rightbar{display:none}.toplinks{display:none}.search-trigger{margin-left:auto;width:180px}}
+@media(max-width:700px){.top-inner{padding:0 14px;gap:12px}.mobile-menu{display:block}.brand small{display:none}.search-trigger{width:38px;justify-content:center;padding:0;font-size:0}.search-trigger .key{display:none}.shell{display:block}.sidebar{display:none;position:fixed;z-index:25;top:62px;bottom:0;left:0;width:min(300px,86vw);height:auto;background:#0b0d11;border-right:1px solid var(--line);box-shadow:15px 0 40px #0008}.sidebar.open{display:block}.main{padding:34px 20px 65px}.cards{grid-template-columns:1fr}.page-nav{grid-template-columns:1fr}.page-nav a:last-child{text-align:left}.footer{display:block}.footer span{display:block;margin-top:7px}}
+
+/* OKK monochrome black edition */
+:root{--bg:#000000;--surface:#080808;--surface2:#101010;--line:#242424;--text:#f5f5f5;--muted:#858585;--soft:#c7c7c7;--accent:#ededed;--accent2:#f2f2f2;--green:#bdbdbd;--yellow:#a8a8a8}
+body{background:#000;color:#f5f5f5}
+.top{background:rgba(0,0,0,.96);border-bottom-color:#242424}
+.sidebar,.rightbar{border-color:#222}
+.brand-mark{border-color:#777;color:#fff}
+.nav-heading,.right-title{color:#777}
+.nav-link{color:#aaa}
+.nav-link:hover{background:#ffffff0a;color:#fff}
+.nav-link.active{border-left-color:#f2f2f2;background:#ffffff0a;color:#fff}
+a{color:#e8e8e8}a:hover{color:#fff}
+.crumb span{color:#e2e2e2}
+.lead{color:#aaa}.meta{color:#777}
+.pill{border-color:#444;color:#ddd;background:#080808}
+p,ul,ol,td{color:#bdbdbd}strong{color:#f1f1f1}
+.callout{background:#090909;border-color:#292929;border-left-color:#d8d8d8;color:#c9c9c9}
+.callout.warn{background:#0c0c0c;border-color:#333;border-left-color:#999}
+.callout.good{border-left-color:#bbb}
+pre{background:#080808;border-color:#292929;color:#e0e0e0}
+code{color:#eee;background:#171717}
+.code-head{background:#111;border-color:#292929;color:#999}
+.copy{border-color:#454545;color:#ccc}.copy:hover{border-color:#ddd;color:#fff}
+.card{background:#080808;border-color:#292929}.card:hover{border-color:#777;background:#101010}
+.page-nav a{border-color:#292929}.page-nav a:hover{border-color:#888;background:#090909}
+.toc a{color:#888}.toc a:hover{color:#fff;border-color:#ddd}
+.search-trigger{background:#080808;border-color:#303030;color:#999}
+.key{border-color:#444;color:#aaa}
+.search-modal{background:#080808;border-color:#444}
+.result{color:#ddd}.result:hover{background:#ffffff0b}.result small{color:#888}
+.mobile-menu{border-color:#444;color:#eee}
+.sidebar.open{background:#050505}
+.footer{border-color:#242424;color:#777}
+::selection{background:#e5e5e5;color:#000}
+@media(prefers-reduced-motion:no-preference){a,.card,.copy,.nav-link{transition:color .15s ease,border-color .15s ease,background .15s ease}}
+
+
+/* OKK identity refresh — graphite black / precision white */
+:root{--bg:#050505;--surface:#0b0b0b;--surface2:#111;--line:#252525;--text:#f4f4f4;--muted:#858585;--soft:#c8c8c8;--accent:#f0f0f0;--accent2:#d7d7d7;--green:#bcbcbc;--yellow:#a5a5a5}
+body{background:radial-gradient(ellipse at 50% -18%,#171717 0%,#080808 38%,#050505 75%);background-attachment:fixed;color:var(--text)}
+.top{background:rgba(5,5,5,.94);border-bottom:1px solid #292929}
+.brand{gap:9px;letter-spacing:.4px}.brand-logo{display:block;object-fit:contain;flex:none}.brand-name{font-weight:800;letter-spacing:1.5px;color:#fff}.brand small{padding-left:10px;border-left:1px solid #3a3a3a;color:#858585}
+.main{max-width:940px}.lead{color:#aaa}
+.nav-link.active{border-left:2px solid #fff;background:linear-gradient(90deg,#ffffff12,transparent);color:#fff}
+.pill{border-color:#4a4a4a;color:#eee}
+.callout{background:linear-gradient(110deg,#111,#090909);border-color:#303030;border-left-color:#eee}
+pre,.code-head{background:#090909;border-color:#303030}
+.card,.page-nav a{background:linear-gradient(145deg,#0d0d0d,#080808)}
+.search-modal{background:#090909}
+::selection{background:#f0f0f0;color:#000}
+.brand-mark{display:none}
+@media(max-width:700px){.brand-logo{width:27px;height:27px}.brand small{display:none}}
+
+
+/* Brand lockup: icon-only; never duplicate the OKK wordmark beside the logo. */
+.brand{gap:12px}
+.brand-name{display:none!important}
+.brand-logo{width:34px;height:34px;object-fit:contain;display:block;flex:none}
+.brand small{display:inline-block;margin-left:2px;padding-left:12px;border-left:1px solid #303030;color:#858585;letter-spacing:1.6px}
+@media(max-width:700px){.brand-logo{width:30px;height:30px}.brand small{display:inline-block}}
+
+
+/* Native-app viewport: lock the document, scroll only the reading pane. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none;touch-action:pan-y}
+.top{position:relative;top:auto;flex:0 0 62px;height:62px;min-height:62px;z-index:30}
+.shell{height:auto;min-height:0;flex:1 1 auto;overflow:hidden;overscroll-behavior:none}
+.main{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scroll-behavior:smooth}
+.sidebar,.rightbar{top:0;height:100%;max-height:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+@media(max-width:1050px){.shell{height:auto;min-height:0}}
+@media(max-width:700px){
+  .shell{height:auto;min-height:0;flex:1 1 auto}
+  .main{padding-bottom:max(65px,env(safe-area-inset-bottom));}
+  .sidebar{top:62px;bottom:0;height:auto;max-height:none;overscroll-behavior:contain}
+}
+/* Prevent accidental horizontal dragging while preserving vertical swipe scrolling. */
+body,.top,.shell,.main{touch-action:pan-y}
+
+
+/* Precision controls — hairline bright-white borders, square geometry. */
+button,.search-trigger,.copy,.mobile-menu,.page-nav a,.card{
+  border-radius:0!important;
+  border:1px solid rgba(245,245,245,.34);
+  box-shadow:none;
+}
+button,.search-trigger,.copy,.mobile-menu{
+  outline:none;
+  transition:border-color .16s ease,background-color .16s ease,color .16s ease;
+}
+button:hover,.search-trigger:hover,.copy:hover,.mobile-menu:hover,
+.page-nav a:hover,.card:hover{
+  border-color:rgba(255,255,255,.88)!important;
+}
+button:focus-visible,.search-trigger:focus-visible,.copy:focus-visible,
+.mobile-menu:focus-visible,.page-nav a:focus-visible,.card:focus-visible{
+  outline:1px solid rgba(255,255,255,.9);
+  outline-offset:2px;
+}
+.search-trigger{border-color:rgba(255,255,255,.38);background:#080808}
+.copy{border-color:rgba(255,255,255,.42);background:transparent}
+.mobile-menu{border-color:rgba(255,255,255,.42);background:transparent}
+.page-nav a,.card{border-color:rgba(255,255,255,.2)}
+.pill{border-radius:0}
+
+
+/* Search affordance — high-contrast magnifier, visible on every viewport. */
+.search-trigger{
+  min-width:38px;
+  border:1px solid rgba(255,255,255,.62)!important;
+  background:#111!important;
+  color:#f5f5f5!important;
+  gap:10px;
+}
+.search-icon{
+  width:17px;height:17px;flex:0 0 17px;
+  display:block;overflow:visible;
+  fill:none;stroke:#fff;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.search-label{color:#c8c8c8}
+.search-trigger:hover{background:#191919!important;border-color:#fff!important}
+.search-trigger:focus-visible{outline:1px solid #fff;outline-offset:3px}
+@media(max-width:700px){
+  .search-trigger{width:40px;height:38px;min-width:40px;padding:0;justify-content:center}
+  .search-icon{width:19px;height:19px;flex-basis:19px}
+  .search-label,.search-trigger .key{display:none}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<a class="brand" href="#/start/getting-started"><img class="brand-logo" src="okk-mark.svg" alt="" width="30" height="30"> <span class="brand-name">OKK</span> <small>DOCUMENTATION</small></a>
+<nav class="toplinks"><a href="#/start/getting-started">DOCS</a><a href="#/api/overview">API REFERENCE</a><a href="https://github.com/zskbot/okk">GITHUB ↗</a></nav>
+<button class="search-trigger" id="searchBtn" aria-label="Search documentation"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="search-label">Search documentation...</span><span class="key">⌘ K</span></button>
+</div></header>
+<div class="overlay" id="overlay"></div>
+<div class="search-modal" id="searchModal"><input class="search-input" id="searchInput" placeholder="Search docs, endpoints, guides..." autocomplete="off"><div class="results" id="results"><div class="result"><small>SEARCH</small>Type to search documentation</div></div></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<div class="nav-group"><div class="nav-heading">GET STARTED</div><a class="nav-link" data-page="start/getting-started" href="#/start/getting-started">Getting started</a><a class="nav-link" data-page="start/architecture" href="#/start/architecture">Architecture</a></div>
+<div class="nav-group"><div class="nav-heading">CORE CONCEPTS</div><a class="nav-link" data-page="guides/authentication" href="#/guides/authentication">Authentication</a><a class="nav-link" data-page="guides/api-keys" href="#/guides/api-keys">API keys</a><a class="nav-link" data-page="guides/errors" href="#/guides/errors">Errors & rate limits</a></div>
+<div class="nav-group"><div class="nav-heading">API REFERENCE</div><a class="nav-link" data-page="api/overview" href="#/api/overview">Overview</a><a class="nav-link" data-page="api/health" href="#/api/health">Health endpoint</a><a class="nav-link" data-page="api/echo" href="#/api/echo">Echo endpoint</a><a class="nav-link" href="openapi.yaml" target="_blank">OpenAPI specification ↗</a></div>
+<div class="nav-group"><div class="nav-heading">OPERATIONS</div><a class="nav-link" data-page="ops/deployment" href="#/ops/deployment">Deployment</a><a class="nav-link" data-page="ops/security" href="#/ops/security">Security</a><a class="nav-link" data-page="ops/status" href="#/ops/status">Release status</a></div>
+</aside>
+<main class="main"><div id="page"></div><footer class="footer"><span>OKK · DEVELOPER DOCUMENTATION</span><span><a href="https://github.com/zskbot/okk">GitHub</a> · <a href="https://github.com/zskbot/okk/issues">Report an issue</a></span></footer></main>
+<aside class="rightbar"><div class="right-title">ON THIS PAGE</div><nav class="toc" id="toc"></nav></aside>
+</div>
+<script>
+
+// Disable page zoom gestures (pinch, double-tap, trackpad and keyboard zoom).
+(function(){
+  const stop = e => { if (e.cancelable) e.preventDefault(); };
+  document.addEventListener('gesturestart', stop, {passive:false});
+  document.addEventListener('gesturechange', stop, {passive:false});
+  document.addEventListener('gestureend', stop, {passive:false});
+  document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) stop(e); }, {passive:false});
+  document.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) stop(e); }, {passive:false});
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['+','=','-','_','0'].includes(e.key)) stop(e);
+  }, {passive:false});
+})();
+
+const pages={
+"start/getting-started":{title:"Getting started",group:"Get started",desc:"Set up the OKK project locally, understand the Preview boundary, and make your first authenticated API request.",sections:[
+["Before you begin",'<p>OKK is an open-source developer platform foundation. The repository contains the application and a static documentation site. This guide separates local development from hosted Preview services.</p><ul><li>Git and a recent Node.js LTS release</li><li>npm (included with Node.js)</li><li>A Cloudflare account only if you are testing the Worker adapter</li></ul><div class="callout warn"><strong>Important:</strong> GitHub Pages serves static files only. It does not execute API routes, authenticate users, or connect to the OKK D1 database.</div>'],
+["Clone the repository",'<div class="code-head">TERMINAL <button class="copy">Copy</button></div><pre>git clone https://github.com/zskbot/okk.git\ncd okk\nnpm install</pre>'],
+["Configure local development",'<p>Start from the example environment file. Keep credentials in your local environment and never commit them.</p><div class="code-head">TERMINAL <button class="copy">Copy</button></div><pre>cp .env.example .env\nnpm run dev</pre><p>Use the scripts declared in the repository <code>package.json</code> as the source of truth for available commands.</p>'],
+["Verify the API contract",'<p>The published OpenAPI contract currently documents the health check and authenticated echo operation.</p><div class="code-head">YAML <button class="copy">Copy</button></div><pre>openapi: 3.1.0\npaths:\n  /api/health:\n    get:\n      summary: Platform health\n  /api/v1/echo:\n    post:\n      summary: Authenticated sandbox echo</pre><p><a href="openapi.yaml" target="_blank">Read the complete OpenAPI 3.1 file ↗</a></p>'],
+["Make your first request",'<p>After a Preview API origin has been deployed and verified, set it as <code>OKK_API_ORIGIN</code> and use an API key issued by that environment.</p><div class="code-head">BASH <button class="copy">Copy</button></div><pre>curl -X POST "$OKK_API_ORIGIN/api/v1/echo" \\\n  -H "Authorization: Bearer $OKK_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"message":"Hello from OKK"}\'</pre><div class="callout">The API origin is intentionally not hard-coded here. Only use a URL after the Worker Preview deployment and smoke tests have passed.</div>'],
+["Next steps",'<div class="cards"><a class="card" href="#/guides/authentication"><b>Authentication →</b><span>Understand sessions and bearer credentials.</span></a><a class="card" href="#/api/overview"><b>API reference →</b><span>Explore the currently published API contract.</span></a></div>']]},
+"start/architecture":{title:"Architecture",group:"Get started",desc:"Understand the boundary between the static documentation site and the OKK application runtime.",sections:[
+["System boundaries",'<p>The documentation site is a static GitHub Pages artifact. The application runtime is a separate deployment target and owns API execution, authentication, persistence and usage metering.</p><table><tr><th>Component</th><th>Responsibility</th></tr><tr><td>GitHub Pages</td><td>Public docs, navigation, OpenAPI download</td></tr><tr><td>Cloudflare Worker Preview</td><td>Application API runtime (when deployed)</td></tr><tr><td>D1 Preview database</td><td>Preview-only persistence</td></tr></table>'],
+["Request lifecycle",'<ol><li>Client sends a request to the configured API origin.</li><li>Public health route checks runtime readiness.</li><li>Protected routes validate the credential.</li><li>Application logic accesses its configured Preview dependencies.</li><li>The API returns a response and applicable rate-limit metadata.</li></ol>'],
+["Environment isolation",'<div class="callout warn">Preview resources must remain isolated from Production. Do not reuse Production credentials or databases in local development or Preview.</div>']]},
+"guides/authentication":{title:"Authentication",group:"Core concepts",desc:"Choose the right credential type and send it safely with your API requests.",sections:[
+["Credential types",'<p>The application distinguishes browser sessions from API credentials. A browser session is intended for same-origin interactive use. API requests use a bearer token.</p><table><tr><th>Credential</th><th>Transport</th><th>Use</th></tr><tr><td>Session cookie</td><td>HTTP-only cookie</td><td>Dashboard and account flows</td></tr><tr><td>API key</td><td><code>Authorization: Bearer</code></td><td>Programmatic API calls</td></tr></table>'],
+["Bearer authentication",'<div class="code-head">HTTP <button class="copy">Copy</button></div><pre>Authorization: Bearer YOUR_OKK_API_KEY</pre><p>Do not send credentials in query strings, URLs, browser-visible source, screenshots or public issue reports.</p>'],
+["Session safety",'<ul><li>Use HTTPS for hosted environments.</li><li>Keep session cookies HTTP-only and apply appropriate SameSite and Secure attributes.</li><li>Clear sessions on logout.</li><li>Rotate or revoke credentials if exposure is suspected.</li></ul>']]},
+"guides/api-keys":{title:"API keys",group:"Core concepts",desc:"Use API keys for server-to-server requests and keep their lifecycle under control.",sections:[
+["Key handling",'<p>Create API keys through the authenticated developer interface when that feature is enabled in the target environment. The raw key should be shown once and stored in a secret manager.</p><div class="callout warn">Never commit a real API key to Git, paste it into public issues, or embed it in a static frontend.</div>'],
+["Send a key",'<div class="code-head">CURL <button class="copy">Copy</button></div><pre>curl "$OKK_API_ORIGIN/api/v1/echo" \\\n  -H "Authorization: Bearer $OKK_API_KEY"</pre>'],
+["Rotation and revocation",'<ol><li>Create a replacement key.</li><li>Update the secret in the consuming service.</li><li>Verify requests with the replacement.</li><li>Revoke the old key.</li></ol>']]},
+"guides/errors":{title:"Errors & rate limits",group:"Core concepts",desc:"Interpret HTTP errors and implement safe retry behavior.",sections:[
+["HTTP status codes",'<table><tr><th>Status</th><th>Meaning</th><th>Recommended action</th></tr><tr><td><code>400</code></td><td>Invalid request</td><td>Validate payload and required fields.</td></tr><tr><td><code>401</code></td><td>Missing or invalid credentials</td><td>Check the bearer key or session.</td></tr><tr><td><code>403</code></td><td>Insufficient permission</td><td>Check account role and scope.</td></tr><tr><td><code>429</code></td><td>Rate limit exceeded</td><td>Back off; respect reset metadata if returned.</td></tr><tr><td><code>503</code></td><td>Dependency unavailable</td><td>Check service health and retry with backoff.</td></tr></table>'],
+["Retry guidance",'<ul><li>Do not retry validation errors without changing the request.</li><li>Use exponential backoff with jitter for transient failures.</li><li>Do not retry non-idempotent writes blindly.</li><li>Honor <code>Retry-After</code> when the server supplies it.</li></ul>']]},
+"api/overview":{title:"API overview",group:"API reference",desc:"The published API contract is OpenAPI 3.1 and currently defines the health and authenticated echo endpoints.",sections:[
+["Base URL",'<p>Use the API origin assigned to the verified Preview deployment. The OpenAPI server value is a placeholder until a real Preview origin is verified.</p><div class="callout warn">No production API URL is published in these docs. Do not substitute the GitHub Pages hostname for the API origin.</div>'],
+["Available operations",'<table><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr><tr><td>GET</td><td><code>/api/health</code></td><td>Public</td><td>Runtime readiness</td></tr><tr><td>POST</td><td><code>/api/v1/echo</code></td><td>Bearer API key</td><td>Authenticated sandbox echo</td></tr></table>'],
+["OpenAPI contract",'<p><a href="openapi.yaml" target="_blank">Download OpenAPI 3.1 YAML ↗</a> — use it to generate clients or import the contract into an API tool.</p>']]},
+"api/health":{title:"Health endpoint",group:"API reference",desc:"Check whether the deployed application runtime and its required dependencies are ready.",sections:[
+["Request",'<div class="code-head">HTTP <button class="copy">Copy</button></div><pre>GET /api/health</pre><p>Authentication is not required by the published OpenAPI contract.</p>'],
+["Responses",'<table><tr><th>Status</th><th>Meaning</th></tr><tr><td><code>200</code></td><td>Required dependencies are ready.</td></tr><tr><td><code>503</code></td><td>A required dependency is unavailable.</td></tr></table>'],
+["Operational note",'<p>A successful response from the docs host does not validate the API. Call this endpoint on the actual Preview API origin.</p>']]},
+"api/echo":{title:"Echo endpoint",group:"API reference",desc:"Send a message to the authenticated sandbox endpoint and receive an echo response.",sections:[
+["Request",'<div class="code-head">HTTP <button class="copy">Copy</button></div><pre>POST /api/v1/echo\nAuthorization: Bearer YOUR_OKK_API_KEY\nContent-Type: application/json</pre>'],
+["Request body",'<div class="code-head">JSON <button class="copy">Copy</button></div><pre>{\n  "message": "Hello from OKK",\n  "sentAt": "2026-11-28T00:00:00Z"\n}</pre><p><code>message</code> is required and accepts 1–2000 characters. <code>sentAt</code> is optional and uses the date-time format.</p>'],
+["Responses",'<table><tr><th>Status</th><th>Meaning</th></tr><tr><td><code>200</code></td><td>Echo response and rate-limit metadata.</td></tr><tr><td><code>400</code></td><td>Invalid request body.</td></tr><tr><td><code>401</code></td><td>Missing or invalid API key.</td></tr><tr><td><code>429</code></td><td>Per-minute API limit exceeded.</td></tr></table>'],
+["Example",'<div class="code-head">BASH <button class="copy">Copy</button></div><pre>curl -X POST "$OKK_API_ORIGIN/api/v1/echo" \\\n  -H "Authorization: Bearer $OKK_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"message":"Hello from OKK"}\'</pre>']]},
+"ops/deployment":{title:"Deployment",group:"Operations",desc:"Publish the static docs independently from the API runtime and keep Preview isolated.",sections:[
+["GitHub Pages",'<p>The docs bundle is published from the <code>gh-pages</code> branch under <code>/docs</code>. In repository Pages settings, choose <strong>Deploy from a branch</strong>, branch <code>gh-pages</code>, folder <code>/docs</code>.</p><p>Expected URL: <a href="https://zskbot.github.io/okk/">https://zskbot.github.io/okk/</a></p>'],
+["Application Preview",'<p>The Worker and D1 Preview runtime is a separate deployment. Before documenting its URL, verify the deployed revision, health route, authentication flow and echo request.</p><div class="callout warn">This documentation update does not deploy the Worker, change Production, configure DNS or modify the default branch.</div>'],
+["Release checklist",'<ul><li>Static docs build and links verified.</li><li>OpenAPI contract matches implemented routes.</li><li>Preview runtime health check passes.</li><li>Authentication and API-key flows pass smoke tests.</li><li>No Production resources or secrets are modified.</li></ul>']]},
+"ops/security":{title:"Security",group:"Operations",desc:"Security requirements for credentials, environments and API operations.",sections:[
+["Credential protection",'<ul><li>Never store plaintext passwords.</li><li>Keep API secrets out of source control and static assets.</li><li>Use HTTP-only, Secure cookies for hosted sessions.</li><li>Store only keyed fingerprints for API keys where supported.</li><li>Revoke exposed credentials promptly.</li></ul>'],
+["Environment isolation",'<p>Local, Preview and Production must use separate credentials and data stores. Preview must not be allowed to mutate Production data.</p>'],
+["Security scope",'<div class="callout warn">These docs describe intended safeguards and the current API contract; they are not a security certification or independent penetration-test report.</div>']]},
+"ops/status":{title:"Release status",group:"Operations",desc:"A transparent snapshot of what these docs establish and what still requires runtime verification.",sections:[
+["Documentation",'<p><span class="pill">PUBLISHED SOURCE</span> Static docs and OpenAPI contract are committed on the <code>gh-pages</code> branch.</p>'],
+["API runtime",'<p><span class="pill">PREVIEW VERIFICATION REQUIRED</span> Do not infer API availability from the existence of the documentation site. Verify the Worker deployment and smoke tests separately.</p>'],
+["Changes in this docs release",'<ul><li>Multi-section docs navigation and mobile sidebar.</li><li>Search, page outline, copyable code samples and previous/next navigation.</li><li>Dedicated getting-started, architecture, auth, API and operations guides.</li><li>Preserved OpenAPI 3.1 download.</li></ul>']]}
+};
+const order=Object.keys(pages);let current="start/getting-started";
+function render(){const key=decodeURIComponent(location.hash.replace(/^#\//,""))||"start/getting-started";current=pages[key]?key:"start/getting-started";const p=pages[current];document.title=p.title+" — OKK Docs";document.querySelectorAll(".nav-link[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===current));const sections=p.sections.map((s,i)=>'<section id="sec-'+i+'"><h2>'+s[0]+'</h2>'+s[1]+'</section>').join("");const idx=order.indexOf(current);const prev=idx>0?order[idx-1]:null,next=idx<order.length-1?order[idx+1]:null;document.getElementById("page").innerHTML='<div class="crumb">DOCS / '+p.group.toUpperCase()+' / <span>'+p.title.toUpperCase()+'</span></div><h1>'+p.title+'</h1><p class="lead">'+p.desc+'</p><div class="meta"><span class="pill">OKK DOCS</span><span>UPDATED NOV 2026</span></div>'+sections+'<div class="page-nav">'+(prev?'<a href="#/'+prev+'"><small>← PREVIOUS</small><b>'+pages[prev].title+'</b></a>':'<span></span>')+(next?'<a href="#/'+next+'"><small>NEXT →</small><b>'+pages[next].title+'</b></a>':'<span></span>')+'</div>';document.getElementById("toc").innerHTML=p.sections.map((s,i)=>'<a href="#sec-'+i+'">'+s[0]+'</a>').join("");document.getElementById("sidebar").classList.remove("open");document.querySelector('.main').scrollTo({top:0,behavior:'instant'})}
+function openSearch(){document.getElementById("overlay").classList.add("open");document.getElementById("searchModal").classList.add("open");document.getElementById("searchInput").focus()}
+function closeSearch(){document.getElementById("overlay").classList.remove("open");document.getElementById("searchModal").classList.remove("open")}
+function search(q){const box=document.getElementById("results");if(!q.trim()){box.innerHTML='<div class="result"><small>SEARCH</small>Type to search documentation</div>';return}const hits=order.filter(k=>(pages[k].title+" "+pages[k].group+" "+pages[k].desc+" "+pages[k].sections.map(s=>s[0]+" "+s[1].replace(/<[^>]*>/g," ")).join(" ")).toLowerCase().includes(q.toLowerCase()));box.innerHTML=hits.length?hits.map(k=>'<a class="result" href="#/'+k+'">'+pages[k].title+'<small>'+pages[k].group+'</small></a>').join(""):'<div class="result">No results found.</div>'}
+document.addEventListener("click",e=>{const b=e.target.closest(".copy");if(b){const pre=b.parentElement.nextElementSibling;navigator.clipboard?.writeText(pre.innerText).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)});}});document.getElementById("searchBtn").onclick=openSearch;document.getElementById("overlay").onclick=closeSearch;document.getElementById("searchInput").oninput=e=>search(e.target.value);document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openSearch()}if(e.key==="Escape")closeSearch()});window.addEventListener("hashchange",render);render();
+</script>
+</body></html>
