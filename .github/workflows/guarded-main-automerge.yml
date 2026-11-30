@@ -1,0 +1,21 @@
+name: Guarded Main Auto Merge (PAUSED)
+
+# Emergency pause after the 2026-11-30 smoke test bypassed expected safety gates.
+# No automatic triggers and no write permissions until branch protection is verified.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paused:
+    name: auto-merge-paused
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm automatic merging is disabled
+        run: |
+          echo "Guarded auto-merge is intentionally paused."
+          echo "Use a human-reviewed PR and repository branch protection."
+          echo "Do not bypass required checks or approvals."
