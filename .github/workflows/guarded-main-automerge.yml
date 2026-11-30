@@ -1,0 +1,21 @@
+name: Guarded Main Auto Merge (PAUSED)
+
+# Emergency pause: prior smoke-test PRs merged without successful CI or human approval.
+# Keep automatic triggers and write permissions disabled until branch protection is verified.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paused:
+    name: auto-merge-paused
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm automatic merging is disabled
+        run: |
+          echo "Guarded auto-merge is intentionally paused."
+          echo "Use a human-reviewed pull request and repository branch protection."
+          echo "Do not bypass required checks or approvals."
